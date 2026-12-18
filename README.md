@@ -4,9 +4,10 @@ Aplicación de escritorio en Java que clasifica enfermedades caninas a partir de
 
 | Dato | Detalle |
 |---|---|
-| Trabajo de grado | Análisis comparativo de dos sistemas expertos enfocados en el diagnóstico clínico veterinario de enfermedades que se pueden observar en los caninos (ACSEDVEC) |
-| Autores | Carlos Andrés Cabrera Matabajoy, Christian David Noreña Valencia, Joshua David Triana Madrid |
-| Director | Carlos Andrés Delgado Saavedra |
+| Trabajo de grado | Análisis comparativo de dos sistemas expertos para el apoyo diagnóstico veterinario en los caninos (ACODSEVEC) |
+| Autores | Carlos Andrés Cabrera Matabajoy, Christian David Noreña Valencia |
+| Director | Joshua David Triana Madrid |
+| Codirector | Carlos Andrés Delgado Saavedra |
 | Universidad y programa | Universidad del Valle, sede Tuluá. Ingeniería de Sistemas |
 | Año | 2016 |
 | Repositorios del trabajo | [C02-Acodsevec](https://github.com/cardel-trabajos-de-grado/C02-Acodsevec): clasificador en Java con conteo de síntomas<br>[C02-TFIDFAcodsevec](https://github.com/cardel-trabajos-de-grado/C02-TFIDFAcodsevec): variante con pesos TF-IDF<br>[C02-TFIDFAcodsevecGUI](https://github.com/cardel-trabajos-de-grado/C02-TFIDFAcodsevecGUI): variante TF-IDF con pantalla de diagnóstico<br>[C02-RLMacodsevec](https://github.com/cardel-trabajos-de-grado/C02-RLMacodsevec): prototipo en Python con regresión lineal múltiple |
@@ -14,13 +15,13 @@ Aplicación de escritorio en Java que clasifica enfermedades caninas a partir de
 
 ## De qué trata
 
-El trabajo compara dos sistemas expertos para el diagnóstico clínico veterinario en perros. Su código quedó repartido en cuatro repositorios: tres aplicaciones en Java que miden la similitud entre un caso y cada enfermedad, y un prototipo en Python basado en regresión lineal múltiple.
+Los perros que viven en fundaciones no siempre cuentan con la atención oportuna de un especialista. El trabajo compara dos técnicas de inteligencia artificial que proponen un diagnóstico presuntivo a partir de los síntomas: una red neuronal entrenada con backpropagation y un clasificador de documentos, que trata cada historia clínica como un texto.
 
-Este repositorio es la primera de las tres aplicaciones en Java. Usa conteos de síntomas; las otras dos cambian los conteos por pesos TF-IDF.
+Se conservan cuatro repositorios. Tres son aplicaciones en Java con el clasificador de documentos; el cuarto es un prototipo en Python con regresión lineal múltiple. Este es el primero de los tres en Java y corresponde a la variante del documento llamada bolsa de palabras con normalización, que usa conteos de síntomas. Los otros dos cambian los conteos por pesos TF-IDF.
 
 ## Cómo funciona
 
-El programa trae 463 historias clínicas escritas en `Dataset.java`. Cada una tiene una enfermedad y una lista de síntomas. Entre todas suman 144 descripciones de síntomas distintas.
+El programa trae 463 historias clínicas escritas en `Dataset.java`. Cada una tiene una enfermedad y una lista de síntomas. Entre todas suman 144 descripciones de síntomas distintas. Según el documento, 379 historias vienen de una clínica veterinaria de Cali y 84 de tres consultorios de Tuluá.
 
 | Enfermedad | Historias |
 |---|---|
@@ -70,11 +71,25 @@ ant run
 
 El programa no necesita base de datos ni conexión a internet. Primero se entrena y después se prueba.
 
+## Resultados
+
+El documento (capítulo 6) reporta 27.000 pruebas con la red neuronal, repartidas entre una, dos y tres capas ocultas, y 100 con la clasificación de documentos. Estos son los mejores promedios de cada técnica:
+
+| Técnica | Aciertos | Historias de entrenamiento | Tiempo |
+|---|---|---|---|
+| Red neuronal backpropagation, con dos capas ocultas | 73,52 % | 70 % | 22,1 s |
+| Bolsa de palabras con normalización | 65,41 % | 70 % | 0,06 s |
+| Bolsa de palabras con TF-IDF y normalización | 76,64 % | 80 % | 0,128 s |
+
+Los autores concluyen que la variante con TF-IDF es la más apropiada, por aciertos y por tiempo. También contrastaron los dos sistemas con nueve casos atendidos por un veterinario, y reportan un 66,67 % de aciertos para cada uno.
+
 ## Limitaciones
 
+- La red neuronal que describe el documento no está en ninguno de los cuatro repositorios.
+- El documento cuenta 140 síntomas para esta técnica y el código tiene 144 descripciones distintas.
 - Las historias clínicas están dentro del código, así que agregar casos exige recompilar.
 - Cinco de las once enfermedades tienen solo cinco historias.
-- El repositorio no guarda reportes de precisión ni indica de dónde salieron las historias clínicas.
+- El repositorio no guarda los reportes de las pruebas.
 - No hay pruebas automáticas.
 
 ## Licencia
