@@ -12,6 +12,7 @@ Aplicación de escritorio en Java que clasifica enfermedades caninas a partir de
 | Año | 2016 |
 | Repositorios del trabajo | [C02-Acodsevec](https://github.com/cardel-trabajos-de-grado/C02-Acodsevec): clasificador en Java con conteo de síntomas<br>[C02-TFIDFAcodsevec](https://github.com/cardel-trabajos-de-grado/C02-TFIDFAcodsevec): variante con pesos TF-IDF<br>[C02-TFIDFAcodsevecGUI](https://github.com/cardel-trabajos-de-grado/C02-TFIDFAcodsevecGUI): variante TF-IDF con pantalla de diagnóstico<br>[C02-RLMacodsevec](https://github.com/cardel-trabajos-de-grado/C02-RLMacodsevec): prototipo en Python con regresión lineal múltiple |
 | Repositorio original | [Christian1994/Acodsevec](https://github.com/Christian1994/Acodsevec) |
+| Versión en línea | https://cardel-trabajos-de-grado.github.io/C02-acodsevec-web/ |
 
 ## De qué trata
 
